@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FormFora Interactive — Kampala Contemporary Art Field</title>
+<style>
+:root {
+  --ff-blue: #1e3dc8;
+  --ff-blue-mid: #2544d8;
+  --ff-blue-light: #dce4fb;
+  --ff-blue-faint: #f0f3fd;
+  --bg: #f0f3fd;
+  --bg-card: #ffffff;
+  --text-hi: #0d1a5c;
+  --text-mid: #3a4a8a;
+  --text-lo: #6b7db8;
+  --border: rgba(30,61,200,0.13);
+  --shadow-sm: 0 1px 6px rgba(30,61,200,0.10);
+  --shadow-md: 0 4px 20px rgba(30,61,200,0.14);
+}
+[data-theme="dark"] {
+  --bg: #07102a;
+  --bg-card: #0e1d45;
+  --text-hi: #e8edfb;
+  --text-mid: #8fa3d8;
+  --text-lo: #4f67a0;
+  --border: rgba(255,255,255,0.09);
+  --shadow-sm: 0 1px 6px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.45);
+}
+
+/* TYPE COLORS — consistent across both themes */
+:root, [data-theme="dark"] {
+  --c-institution: #1e3dc8;
+  --c-person:      #0e9e6a;
+  --c-funder:      #c06a10;
+  --c-prize:       #a0185c;
+  --c-diplomat:    #6a30b0;
+  --c-dark:        #444;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text-hi);transition:background .3s,color .3s}
+
+/* ── HEADER ── */
+header{
+  background:var(--ff-blue);display:flex;align-items:center;
+  justify-content:space-between;padding:8px 12px;gap:8px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.25);position:relative;z-index:200;
+  flex-wrap:wrap;min-height:52px;
+}
+.hd-left{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#hd-logo{height:26px;width:auto}
+.hd-div{width:1px;height:20px;background:rgba(255,255,255,0.28)}
+.hd-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.88)}
+.hd-right{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.hd-btn{
+  background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.22);
+  color:#fff;border-radius:14px;padding:4px 10px;font-size:11px;font-weight:600;
+  cursor:pointer;transition:background .15s;white-space:nowrap;letter-spacing:.02em;
+}
+.hd-btn:hover{background:rgba(255,255,255,0.24)}
+.hd-btn.active-view{background:rgba(255,255,255,0.30);border-color:rgba(255,255,255,0.5)}
+
+/* ── LAYOUT ── */
+.shell{display:flex;height:calc(100vh - var(--hdr-h, 52px))}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:272px;flex-shrink:0;background:var(--bg-card);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;transition:background .3s,border-color .3s;
+}
+.sb-top{padding:14px 14px 0;flex-shrink:0}
+.sb-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-lo);margin-bottom:6px}
+.sb-title{font-size:14px;font-weight:700;color:var(--text-hi);line-height:1.35;margin-bottom:4px}
+.sb-sub{font-size:11px;color:var(--text-lo);line-height:1.5;margin-bottom:12px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.pill{padding:3px 9px;border-radius:10px;font-size:11px;font-weight:600;cursor:pointer;
+  border:1px solid var(--border);background:var(--bg);color:var(--text-mid);
+  transition:all .14s;user-select:none;}
+.pill:hover{border-color:var(--ff-blue);color:var(--ff-blue)}
+.pill.active{background:var(--ff-blue);color:#fff;border-color:var(--ff-blue)}
+
+.sb-divider{height:1px;background:var(--border);margin:0 14px}
+
+/* Legend */
+.legend{padding:10px 14px;flex-shrink:0}
+.legend-row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text-mid);margin-bottom:5px}
+.l-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.l-line{width:18px;height:0;border-top:2px solid currentColor;flex-shrink:0}
+.l-dashed{border-top-style:dashed}
+.l-dotted{border-top-style:dotted}
+
+/* Detail panel */
+.detail{
+  flex:1;overflow-y:auto;padding:12px 14px;
+  border-top:1px solid var(--border);
+}
+.detail-empty{font-size:12px;color:var(--text-lo);line-height:1.6;padding-top:4px}
+.det-name{font-size:15px;font-weight:700;color:var(--text-hi);line-height:1.3;margin-bottom:3px}
+.det-type{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}
+.det-desc{font-size:12px;color:var(--text-mid);line-height:1.65;margin-bottom:10px}
+.det-section-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lo);margin-bottom:5px}
+.det-links{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.det-link-item{font-size:11px;color:var(--text-mid);line-height:1.4;padding:4px 7px;
+  background:var(--bg);border-radius:5px;border-left:3px solid transparent}
+.det-quote{font-size:11px;color:var(--text-mid);line-height:1.6;padding:8px 10px;
+  background:var(--bg);border-left:3px solid var(--ff-blue);border-radius:0 5px 5px 0;
+  font-style:italic;margin-top:6px}
+
+/* ── CANVAS AREA ── */
+.canvas-wrap{flex:1;position:relative;overflow:hidden;background:var(--bg);transition:background .3s}
+#map-canvas{width:100%;height:100%;cursor:grab;touch-action:none;display:block}
+#map-canvas:active{cursor:grabbing}
+#map-canvas.hidden{display:none}
+
+/* Canvas overlay controls */
+.canvas-controls{
+  position:absolute;bottom:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:10;
+}
+.canvas-btn{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:7px;
+  padding:6px 10px;font-size:11px;font-weight:600;color:var(--text-mid);
+  cursor:pointer;box-shadow:var(--shadow-sm);transition:box-shadow .15s,border-color .15s;
+  white-space:nowrap;display:flex;align-items:center;gap:5px;
+}
+.canvas-btn:hover{border-color:var(--ff-blue);color:var(--ff-blue);box-shadow:var(--shadow-md)}
+
+/* ── MATRIX VIEW ── */
+#matrix-view{flex:1;overflow:auto;padding:20px;display:none}
+#matrix-view.visible{display:block}
+.matrix-wrap{min-width:600px}
+.matrix-title{font-size:13px;font-weight:700;color:var(--text-hi);margin-bottom:4px}
+.matrix-sub{font-size:11px;color:var(--text-lo);margin-bottom:16px;line-height:1.5}
+table.matrix{border-collapse:collapse;font-size:10px}
+table.matrix th,table.matrix td{border:1px solid var(--border);padding:4px 6px;text-align:center;min-width:32px}
+table.matrix th{background:var(--bg-card);font-weight:700;color:var(--text-mid)}
+table.matrix th.row-header{text-align:left;min-width:140px;font-size:10px;color:var(--text-hi);font-weight:600}
+table.matrix td.cell-hit{cursor:pointer;transition:background .1s}
+table.matrix td.cell-hit:hover{opacity:.8}
+.matrix-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.matrix-leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-mid)}
+.matrix-leg-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+
+/* ── POWER FLOW VIEW ── */
+#flow-view{flex:1;overflow:auto;padding:20px;display:none}
+#flow-view.visible{display:block}
+.flow-title{font-size:13px;font-weight:700;color:var(--text-hi);margin-bottom:4px}
+.flow-sub{font-size:11px;color:var(--text-lo);margin-bottom:16px;line-height:1.5}
+.flow-col-wrap{display:flex;gap:0;min-width:700px;align-items:flex-start}
+.flow-col{flex:1;padding:0 12px}
+.flow-col-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-lo);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.flow-node{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:6px;
+  padding:8px 10px;margin-bottom:6px;cursor:pointer;transition:box-shadow .15s,border-color .15s;
+}
+.flow-node:hover{box-shadow:var(--shadow-sm);border-color:var(--ff-blue)}
+.flow-node.selected{border-color:var(--ff-blue);box-shadow:0 0 0 2px rgba(30,61,200,.18)}
+.flow-node-name{font-size:12px;font-weight:700;color:var(--text-hi);line-height:1.3}
+.flow-node-type{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.flow-arrows{display:flex;align-items:stretch;padding:0 0 0 8px;min-width:32px;justify-content:center}
+.flow-arrow-col{display:flex;flex-direction:column;gap:6px;justify-content:flex-start;align-items:center;padding-top:18px}
+
+/* Tooltip */
+.tooltip{
+  position:fixed;background:var(--bg-card);border:1px solid var(--border);
+  border-radius:7px;padding:8px 11px;font-size:11px;color:var(--text-hi);
+  box-shadow:var(--shadow-md);pointer-events:none;z-index:500;max-width:220px;
+  line-height:1.5;display:none;
+}
+.tooltip.visible{display:block}
+
+/* ── MOBILE ── */
+.mob-filter-bar{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:var(--bg-card);border-top:1px solid var(--border);
+  padding:8px 12px;z-index:190;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  /* height: ~48px */
+}
+.mob-detail{
+  display:none;position:fixed;bottom:56px;left:10px;right:10px;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;z-index:185;box-shadow:var(--shadow-md);max-height:45vh;overflow-y:auto;
+}
+.mob-detail.visible{display:block}
+.mob-info-btn{
+  display:none;position:fixed;bottom:64px;right:14px;width:40px;height:40px;
+  border-radius:50%;background:var(--ff-blue);color:#fff;border:none;font-size:16px;
+  cursor:pointer;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(30,61,200,.4);z-index:188;
+}
+
+/* Reset button — mobile: above info btn */
+#reset-btn-mob{
+  display:none;position:fixed;bottom:112px;right:14px;width:40px;height:40px;
+  border-radius:50%;background:var(--bg-card);color:var(--text-mid);
+  border:1px solid var(--border);font-size:16px;
+  cursor:pointer;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-sm);z-index:188;
+}
+
+.inst-hint{
+  position:absolute;top:10px;right:10px;font-size:10px;color:var(--text-lo);
+  background:var(--bg-card);border:1px solid var(--border);border-radius:5px;
+  padding:5px 9px;pointer-events:none;letter-spacing:.02em;
+}
+
+@media(max-width:720px){
+  .sidebar{display:none}
+  .shell{height:calc(100vh - var(--hdr-h,52px) - 48px)}
+  .mob-filter-bar{display:flex}
+  .mob-info-btn{display:flex}
+  #reset-btn-mob{display:flex}
+  .hd-title{display:none}
+  #matrix-view,#flow-view{padding:10px}
+  /* desktop reset btn hidden on mobile */
+  .canvas-controls{display:none}
+  .inst-hint{display:none}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<header>
+  <div class="hd-left">
+    <img id="hd-logo" src="" alt="FormFora">
+    <div class="hd-div"></div>
+    <span class="hd-title">Kampala Contemporary Art Field</span>
+  </div>
+  <div class="hd-right">
+    <button class="hd-btn active-view" id="btn-network" onclick="setView('network')">Network</button>
+    <button class="hd-btn" id="btn-matrix" onclick="setView('matrix')">Overlap Matrix</button>
+    <button class="hd-btn" id="btn-flow" onclick="setView('flow')">Power Flow</button>
+    <button class="hd-btn" id="btn-theme" onclick="toggleTheme()">☾ Dark</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-label">Cultural Kindergarten, Part II</div>
+      <div class="sb-title">Kampala Contemporary Art Field</div>
+      <div class="sb-sub">Trevor Mukholi / FormFora, March 2026. Click any node to read its full structural role.</div>
+      <div class="filter-pills" id="desktop-pills">
+        <div class="pill active" data-f="all">All</div>
+        <div class="pill" data-f="institution">Institutions</div>
+        <div class="pill" data-f="person">People</div>
+        <div class="pill" data-f="funder">Funders</div>
+        <div class="pill" data-f="prize">Prizes</div>
+        <div class="pill" data-f="diplomat">Diplomatic</div>
+        <div class="pill" data-f="dark">Dark matter</div>
+      </div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="legend" id="desktop-legend">
+      <div class="sb-label" style="margin-bottom:8px">Node type</div>
+      <div class="legend-row"><div class="l-dot" style="background:var(--c-institution)"></div>Institution</div>
+      <div class="legend-row"><div class="l-dot" style="background:var(--c-person)"></div>Person</div>
+      <div class="legend-row"><div class="l-dot" style="background:var(--c-funder)"></div>Funder / Foundation</div>
+      <div class="legend-row"><div class="l-dot" style="background:var(--c-prize)"></div>Prize mechanism</div>
+      <div class="legend-row"><div class="l-dot" style="background:var(--c-diplomat)"></div>Diplomatic / Foreign</div>
+      <div class="legend-row"><div class="l-dot" style="background:var(--c-dark)"></div>Dark matter</div>
+      <div class="sb-label" style="margin:10px 0 8px">Link type</div>
+      <div class="legend-row"><div class="l-line" style="color:var(--c-institution)"></div>Governance</div>
+      <div class="legend-row"><div class="l-line l-dashed" style="color:var(--c-funder)"></div>Funding</div>
+      <div class="legend-row"><div class="l-line l-dotted" style="color:var(--c-person)"></div>Personnel / Board</div>
+      <div class="legend-row"><div class="l-line" style="color:var(--c-person)"></div>Founded</div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="detail" id="detail-panel">
+      <div class="detail-empty">Select a node to read its full structural role in the field.</div>
+    </div>
+  </aside>
+
+  <!-- Network canvas -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="map-canvas"></canvas>
+    <div class="inst-hint">Drag node · canvas pan · scroll zoom</div>
+    <div class="canvas-controls">
+      <button class="canvas-btn" id="reset-btn-desk" onclick="resetLayout()">⟳ Reset layout</button>
+    </div>
+  </div>
+
+  <!-- Matrix view -->
+  <div id="matrix-view">
+    <div class="matrix-title">Institutional Overlap Matrix</div>
+    <div class="matrix-sub">Each cell shows the relationship type between two actors. Darker cells = multiple overlap types. Click a cell to see detail.</div>
+    <div id="matrix-table-wrap"></div>
+    <div class="matrix-legend" id="matrix-legend"></div>
+  </div>
+
+  <!-- Power flow view -->
+  <div id="flow-view">
+    <div class="flow-title">Power Flow: Money → Governance → Artists</div>
+    <div class="flow-sub">Who controls what. Follow the arrows left to right. Click any node to read its role.</div>
+    <div class="flow-col-wrap" id="flow-cols"></div>
+  </div>
+</div>
+
+<!-- Mobile -->
+<div class="mob-filter-bar" id="mob-pills">
+  <div class="pill active" data-f="all">All</div>
+  <div class="pill" data-f="institution">Institutions</div>
+  <div class="pill" data-f="person">People</div>
+  <div class="pill" data-f="funder">Funders</div>
+  <div class="pill" data-f="prize">Prizes</div>
+  <div class="pill" data-f="diplomat">Diplomatic</div>
+  <div class="pill" data-f="dark">Dark matter</div>
+</div>
+<button class="mob-info-btn" id="mob-info-btn">ℹ</button>
+<button id="reset-btn-mob" onclick="resetLayout()" title="Reset layout">⟳</button>
+<div class="mob-detail" id="mob-detail">
+  <div class="detail-empty">Tap a node to read its structural role.</div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+const NODES = [
+  // INSTITUTIONS
+  { id:'AFR', label:'Afriart Gallery', type:'institution', x:.55, y:.25,
+    desc:'Founded 2002 by Daudi Karungi at the Uganda Manufacturers Association grounds — space provided by his grandfather, industrialist James Mulwana. Uganda\'s only gallery with consistent international market presence: 1-54 London, FNB Art Joburg, Abu Dhabi Art, Art Basel Miami main sector (2024). Runs Silhouette Projects residency. Represents the artists who sell. No Black curator retained in over two decades.',
+    quote:'The gallery sits high on the vertical axis and far to the right on the horizontal axis. Its primary curator is a German cultural anthropologist who arrived via the Goethe-Zentrum.',
+    detail:'Located at Studios on 7th, Industrial Area — the same address as the Kampala Arts Trust. Shared staff, different letterheads. The German anthropologist manages the AAG Editions programme; open calls go through her email.' },
+  { id:'32E', label:'32° East | Ugandan Arts Trust', type:'institution', x:.34, y:.38,
+    desc:'Founded 2011 by British women Rocca Holly-Nambi and Nicola Elphinstone. Incorporated at UK Companies House (company no. 08012692) circa 2012. Produces studios, residencies, a purpose-built art centre, and the annual KLA ART festival. US donations channelled through KBFUS — the King Baudouin Foundation United States.',
+    quote:'King Baudouin was the last Belgian monarch of the Congo. His foundation is now the financial conduit for Ugandan contemporary art\'s capital campaign.',
+    detail:'Board chair: Linda Mutesi Sekaziga. Board includes Barbara Barungi, Eria Sane Nsubuga (represented by Afriart Gallery). Phase One building opened 2023. The manifesto toolkit points to Grayson Perry, Nancy Chillis, Superflat — unchanged as of 5 March 2026.' },
+  { id:'KAB', label:'Kampala Art Biennale', type:'institution', x:.22, y:.55,
+    desc:'Founded 2014 by Daudi Karungi through Kampala Arts Trust. Four editions: 2014 (Karungi as artistic director), 2016 (Elise Atangana, Franco-Cameroonian, Paris), 2018 and 2020 (Simon Njami, Cameroonian, Paris). Coordination roles across all four: German, French, French, Dutch nationals.',
+    quote:'In four editions of the Kampala Art Biennale, no Ugandan has served as artistic director or lead curator.',
+    detail:'May already be functionally dead — Karungi has said publicly it is secondary to him and he wishes someone else would take it up. Housed at Studios on 7th with Afriart and KART.' },
+  { id:'KART', label:'Kampala Arts Trust', type:'institution', x:.40, y:.44,
+    desc:'Nonprofit that produces the Kampala Art Biennale. Headquartered at Studios on 7th — the same address as Afriart Gallery. Jantien Zuurbier sat on the KART board while employed as Art Education Coordinator at Afriart. Henry Mzili Mujunga sits on the KART board and co-directed KAB 2014.',
+    quote:'The nonprofit biennale and the commercial gallery operate from the same building. Different legal entities. Same postal address.',
+    detail:'Margaret Male Nantumbwe serves(d) as Executive Assistant at Afriart and Administrative/Logistics Manager for KAB. Lara Buchmann works as Afriart\'s Curatorial and Press Officer while having served as KAB\'s Workshop/Exhibition Coordinator.' },
+  { id:'KLA', label:'KLA ART', type:'institution', x:.28, y:.28,
+    desc:'Annual contemporary art festival in Kampala. Co-founded 2012 by eight institutions: 32° East, Afriart Gallery, AKA Gallery, Alliance Française, Goethe-Zentrum, Makerere Art Gallery, Nommo Gallery, Uganda Museum. The nonprofit residency space and the commercial gallery were co-founders from inception.',
+    quote:'The structural entanglement precedes all subsequent overlaps.',
+    detail:'Afriart listed as an associate partner. KAB\'s website states it works with AfriArt Gallery. The entanglement was designed in, not accumulated.' },
+  { id:'AFRO', label:'Afropocene StudioLab / The Capsule', type:'institution', x:.60, y:.50,
+    desc:'Co-founded by Letaru Dralega (curator, Prince Claus Seed Award recipient, 32° East alumna 2017) and Obaya Dralega (technologist). StudioLab in Kabalagala; The Capsule opened 2023 at Yujo Izakaya. Co-hosts residencies with 32° East, partners with Njabala Foundation, stages open studios at Goethe-Zentrum.',
+    quote:'Different aesthetic vocabulary — African futures, afrofuturism, unrooting knowledge — but the same structure: European money in, programming out.',
+    detail:'Letaru Dralega\'s trajectory: 32° East residency (2017) → Prince Claus Seed Award → Njabala Foundation artist-researcher (2023) → Afropocene co-founder. Tracian Meikle came to Uganda first via Afropocene (2022 residency) before becoming 32° East\'s interim director.' },
+  { id:'NJAB', label:'Njabala Foundation', type:'institution', x:.72, y:.42,
+    desc:'Founded by Martha Kazungu — Ugandan curator with MA from University of Bayreuth, assistant curator KAB 2016 under Elise Atangana, worked at Museum am Rothenbaum Hamburg (MARKK). Runs artist-researcher residencies; programming at 32° East, residencies co-hosted with Afropocene (2024), supported by Goethe-Zentrum.',
+    quote:'Njabala connects the Bayreuth–Iwalewahaus–MARKK German museum network to the Kampala franchise through the same institutional partners that run through every other organisation on this diagram.',
+    detail:'The German institutional presence in Kampala — Goethe-Zentrum, the German anthropologist at Afriart, Katrin Peters-Klaphake at Makerere Art Gallery, Njabala — is load-bearing, not incidental.' },
+  { id:'CASU', label:'Contemporary Art Society of Uganda', type:'institution', x:.50, y:.62,
+    desc:'Inaugurated 18 August 2022 at a private dinner inside Afriart Gallery during a pre-exhibition viewing of Xenson\'s Kaddugalamukatale. Nine founding members include Daudi Karungi, Linda Mutesi Sekaziga, Barbara Barungi, and Samallie Kiyingi. Donated UGX 40 million to 32° East\'s building project.',
+    quote:'A direct financial transfer from a collectors\' society governed by two of the receiving institution\'s own board members. Sekaziga chairs that board.',
+    detail:'Kiyingi also serves on the Tate\'s African Art Acquisition Committee and the Zeitz MOCAA Global Council. CASU officially participated in the 2025 MMA Prize dinner.' },
+  { id:'MAK', label:'Makerere Art Gallery / Trowell School', type:'institution', x:.18, y:.70,
+    desc:'The Margaret Trowell School of Industrial and Fine Arts — the colonial root, founded 1930s, now in severe decline. The Makerere Art Gallery holds the only public collection of modern Ugandan art, funded originally by the Gulbenkian Foundation in 1969. Dr. George Kyeyune directs it; Katrin Peters-Klaphake (German, Bayreuth) has served as its curator.',
+    quote:'Makerere was not neglected into decline. It was policy-adjusted into it — a direct condition of the World Bank structural adjustment programme Uganda was required to adopt.',
+    detail:'The pattern repeats: institutional knowledge held by a German researcher, the Ugandan scholar directs, the infrastructure survives on international partnerships because the Ugandan state does not fund it.' },
+  { id:'NOMMO', label:'Nommo Gallery / UNCC', type:'institution', x:.10, y:.55,
+    desc:'Nommo Gallery: the national gallery established by act of parliament in 1959. The Uganda National Cultural Centre (UNCC) on Dewinton Road houses the National Theatre and the crafts market. Both are state institutions, both co-founders of KLA ART in 2012 alongside 32° East, Afriart, and foreign cultural outposts.',
+    quote:'The state did not build an alternative. It became a nominal partner in someone else\'s structure.',
+    detail:'Since the KLA ART founding, Nommo has remained underfunded and undervisited. The UNCC/National Theatre hosts the crafts market the contemporary art field pretends not to see. Both exist on the diagram as ghosts: technically present, functionally absent from governance.' },
+  { id:'XENSON', label:'Xenson Art Space', type:'dark', x:.14, y:.80,
+    desc:'Artist-run space in the least capitalised zone of the field. Xenson\'s work is politically confrontational: performance, direct challenge to the Ugandan state, visibility for those the state marginalises. Runs on the artist\'s own resources and occasional grants.',
+    quote:'The only space in the ecosystem that consistently takes positions on the political conditions of Ugandan life. But even Xenson is not fully independent — he is represented by Afriart. The franchise touches everything.',
+    detail:'Sits in the lower left of Fraser\'s field diagram: community-based, minimal capital, maximum political commitment.' },
+  { id:'UG', label:'UNDER GROUND', type:'dark', x:.26, y:.80,
+    desc:'Founded by Violet Nantume with Henry Nkeera, Kei Hashimoto, and Peter Genza. Began in the basement of Oasis Mall in 2015. Nantume (Makerere graduate, MFA from HFBK Hamburg) has done serious archival work recovering Trowell-era artists.',
+    quote:'Operates mostly without the funder infrastructure of the larger spaces, but does the sustained curatorial work those spaces claim.',
+    detail:'Nantume co-founded the Kampala Art Auction, worked as project manager at 32° East, interned at Dak\'Art 2014. She then left for Ghana. The field kept the franchise. It lost her.' },
+  { id:'IRAA', label:'Iraa the Granary', type:'dark', x:.38, y:.82,
+    desc:'Co-founded by Immy Mali — Makerere graduate, mixed-media artist from Arua. The name is Lugbara for granary. Mali hosts meals — dinners, teas, lunches — where artists, researchers, and practitioners cook together and build archival and critical memory.',
+    quote:'No immediate grant report metrics. No funder acknowledgement. No wall text. The living archive the field will not build, being built one meal at a time in someone\'s kitchen.',
+    detail:'Mali\'s trajectory runs through the funded field (32° East residency, KAB) but Iraa operates mostly outside it. Immy Mali asked the question about the hacienda at the gathering where Karungi used the phone metaphor.' },
+  { id:'VODO', label:'Vodo Arts Society', type:'dark', x:.50, y:.84,
+    desc:'Kampala-based collective of younger artists committed to technical work in service of deeper thematic engagement. Exhibition Zikusanze — Luganda for "woe unto you" — explored colonialism, environmental decay, and the material culture of poverty.',
+    quote:'Vodo funds its programming through members\' commercial ventures.',
+    detail:'Operates entirely outside the franchise funding structure. The name of the exhibition — a Luganda curse — positions the work politically in a way the funded spaces avoid.' },
+  { id:'AMAS', label:'Amasaka Gallery', type:'dark', x:.62, y:.82,
+    desc:'Founded 2020 by Collin Sekajugo in Masaka City — deliberately placed outside the capital. One of the rare public contemporary art venues outside Kampala.',
+    quote:'One of the rare public contemporary art venues outside Kampala.',
+    detail:'The field\'s geographic concentration in Kampala is itself a structural fact. Amasaka is the exception that proves it.' },
+
+  // PEOPLE
+  { id:'DK', label:'Daudi Karungi', type:'person', x:.46, y:.36,
+    desc:'Founded Afriart Gallery (2002), Kampala Art Biennale (2014, through KART), co-founded KART, co-founded Start Journal. Studied at the Margaret Trowell School. His first gallery space was given by his grandfather, industrialist James Mulwana. At Art Basel Miami Beach 2024, Afriart showed in the main Galleries sector alongside Gagosian, Pace, and Hauser & Wirth.',
+    quote:'He started without institutional backing — a young artist whose work was rejected by Maria Fischer at Tulifanya Gallery, who turned rejection into a gallery of his own, then a journal, then a biennale, then an international presence.',
+    detail:'Holds positions simultaneously in Afriart, KART, KAB, KLA ART founding coalition, CASU. Hosted the gathering where Mukholi was discussed in his absence. Described the unfinished house / phone metaphor at a dinner in his hacienda-inspired home containing a Sungi Mlengeya, a Joseph Ntensibe, and a Romeo Mivekannin.' },
+  { id:'LMS', label:'Linda Mutesi Sekaziga', type:'person', x:.30, y:.52,
+    desc:'Board chair of 32° East. Founding member of CASU. Donated with CASU to 32° East\'s building project — a financial transfer between entities she helps govern on both sides.',
+    quote:'These are collectors — people whose relationship to art is defined by acquisition. They chose a director who could raise capital for a building, not a thinker who might challenge the premises on which the building stands.',
+    detail:'Her board composition determined the Bahana hire. The Bahana hire determined the institution\'s direction: operational, funder-facing, intellectually inert.' },
+  { id:'BB', label:'Barbara Barungi', type:'person', x:.38, y:.58,
+    desc:'Board member of 32° East. CASU founding member. Like Sekaziga, holds simultaneous positions in the institution she governs and the collectors\' society that donated to its building campaign.',
+    quote:'The board\'s composition determined the hire.',
+    detail:'Two of CASU\'s nine founding members govern the receiving institution. Sekaziga chairs that board. This is documented transfer of funds between entities with shared governance.' },
+  { id:'SK', label:'Samallie Kiyingi', type:'person', x:.62, y:.62,
+    desc:'Formerly on the 32° East board. CASU founding member. Serves on the Tate\'s African Art Acquisition Committee and the Zeitz MOCAA Global Council.',
+    quote:'The seven letterheads are not the outer boundary of the structure. They are its visible surface.',
+    detail:'Kiyingi connects the Kampala franchise to the largest institutional collections of African contemporary art in the world. The circuit runs from CASU dinners at Afriart to Tate acquisition decisions.' },
+  { id:'TB', label:'Teesa Bahana', type:'person', x:.24, y:.44,
+    desc:'Director of 32° East from 2016. Replaced two British founders. Background in sociology/anthropology (Colgate University), communications for educational non-profits — no curatorial training, no art history degree, no studio practice. Raised over $700,000 for the building. Won Apollo 40 Under 40 Africa, 2025 Skoll Fellowship, CIMAM travel grant. Left for SOAS (Global Futures and Sustainability) in 2026.',
+    quote:'The institution, at the moment of its most important leadership transition, chose fundraising capacity over intellectual direction.',
+    detail:'Also served as Trustee of Localworks Foundation, Network Coordinator for Arts Collaboratory, selection committees for Henrike Grohs Art Award and Prince Claus Fund Seed Awards — the latter being a funder of her own organisation. Her sister is Kampire Bahana.' },
+  { id:'KB', label:'Kampire Bahana', type:'person', x:.78, y:.28,
+    desc:'Teesa Bahana\'s sister. Co-founded Salooni (multidisciplinary project on Black hair politics) with Darlyne Komukama and others on a British Council grant. Now Programme Manager for East Africa at Pro Helvetia\'s Johannesburg office — deciding which East African artists receive Swiss cultural funding.',
+    quote:'The sister of 32° East\'s former director, the co-founder of a project with 32° East\'s current programmer, now controls a significant portion of the Swiss funding available to East African artists.',
+    detail:'This is the network made visible at its most intimate. The personal and the structural were never separate. The franchise was always also a social world.' },
+  { id:'DK2', label:'Darlyne Komukama', type:'person', x:.20, y:.40,
+    desc:'Programmer at 32° East. Co-founded Salooni with Kampire Bahana. Worked on Nyege Nyege\'s communications from the collective\'s founding (built by white European men Derek Debru and Arlen Dilsizian). Completed 32° East residency 2017.',
+    quote:'"We would not be where we are if we did not have those white men there... find your white people and use them." — Darlyne Komukama, New York Times',
+    detail:'She described the structure with precision in public. She stepped inside it regardless. The frame is not invisible to Komukama. That is something worse than not seeing it.' },
+  { id:'TM', label:'Tracian Meikle', type:'person', x:.16, y:.34,
+    desc:'Interim director of 32° East (replacing Bahana). Jamaican curator based between Lagos and Amsterdam. Co-founded Amsterdam Black Women collective. Completed Asiko Art School. Leads 1952 Africa. Came to Uganda first in 2022 for Afropocene residency, curated Lela Pit at Afropocene Capsule (supported by Goethe-Zentrum) in 2024.',
+    quote:'Her racial identity does not change the direction of the pipeline. It changes its appearance. The structural function — translating the Kampala field into terms the European funder can process and fund — remains identical.',
+    detail:'Entered via the franchise pipeline: Afropocene → Goethe-Zentrum → 32° East director. Credentials (Rietveld Academie, Asiko, Amsterdam Black Women collective) are recognisable to Dutch programme officers in a way that Kyambogo University or UNDER GROUND is not.' },
+  { id:'GK', label:'Dr. George Kyeyune', type:'person', x:.12, y:.66,
+    desc:'Painter, sculptor, art historian. Director of the Makerere Art Gallery. SOAS doctorate (2003) on twentieth-century Ugandan art remains one of the few comprehensive studies of the field.',
+    quote:'Wolukau-Wanambwa\'s work — described her as "a nice young woman" and moved on.',
+    detail:'Operates inside a university system underfunded and undervalued by the state. Scholar without a functioning school beneath him — not because no one built one, but because the conditions that would have sustained it were deliberately removed.' },
+  { id:'AK', label:'Dr. Angelo Kakande', type:'person', x:.08, y:.72,
+    desc:'Associate professor at Trowell School. Wits doctorate. ACLS and Carnegie fellowships. Artist, art historian, lawyer. His work on the nexus of contemporary art and politics in Uganda makes him the most rigorous published voice on the subject.',
+    quote:'The most intellectually serious voices in the ecosystem. Remains at Makerere, without a functioning school beneath him.',
+    detail:'The field lost him to institutional neglect. The attrition is structural. The vacancy it produces is filled by design.' },
+  { id:'EN', label:'Eria \'Sane\' Nsubuga', type:'person', x:.42, y:.54,
+    desc:'Practising artist. Represented by Afriart Gallery. Sits on the 32° East board.',
+    quote:'The artist whose commercial interests are managed by Afriart helps govern the institution whose public programming serves the broader ecosystem from which Afriart draws its roster.',
+    detail:'A gallery-to-board pipeline compressed into a single person.' },
+  { id:'OR', label:'Odur Ronald', type:'person', x:.68, y:.72,
+    desc:'Artist. The clearest case of the circuit: KAB 2018 → Afriart Silhouette Projects residency → 32° East residency → KLA ART 2021 → Afropocene Capsule solo show 2023 → Prince Claus commission for 32° East Phase 1 → Venice Biennale Uganda Pavilion 2024.',
+    quote:'His installation Ekisaakaate — a work about the royal enclosure, about Ugandan historical memory — was commissioned by the Prince Claus Fund for the opening of a building whose US donations flow through the King Baudouin Foundation. The work about historical memory was paid for by the foundation of the man whose uncle ran the Congo as a private estate.',
+    detail:'A single artist\'s CV generates impact data for five nominally independent institutions. Every node claims credit. Every funder is told: look at our success story.' },
+
+  // FUNDERS
+  { id:'PCF', label:'Prince Claus Fund', type:'funder', x:.82, y:.46,
+    desc:'Dutch foundation. Receives money from the Dutch Ministry of Foreign Affairs. Its mandate is cultural diplomacy. Funded Letaru Dralega\'s Seed Award. Funded Odur Ronald\'s commission for 32° East Phase 1. Teesa Bahana sat on its Seed Awards selection committee — the funder of her own organisation.',
+    quote:'These funders are not philanthropic bodies standing outside capital. They are its cultural arm.',
+    detail:'The Netherlands elected Geert Wilders. The Dutch government builds the hardest immigration architecture in its post-war history while Dutch foundations send money for community-building. These are not contradictions. They are the same logic at different registers.' },
+  { id:'BC', label:'British Council', type:'funder', x:.76, y:.56,
+    desc:'UK government instrument. Funded Salooni\'s travel. Connected to 32° East\'s funding network.',
+    quote:'The British Council funds care and repair programming in Kampala while the British state debates how to keep Black people from its shores.',
+    detail:'Downstream of the same development architecture that the World Bank and IMF used to discipline African economies. The void structural adjustment created is now filled by the very foundations whose parent states designed the stripping.' },
+  { id:'PHJ', label:'Pro Helvetia / Johannesburg', type:'funder', x:.86, y:.32,
+    desc:'Switzerland\'s national arts foundation, funded by the Swiss state. Kampire Bahana (Teesa Bahana\'s sister) serves as Programme Manager for East Africa at the Johannesburg office, deciding which East African artists and projects receive Swiss cultural funding.',
+    quote:'The personal network that staffed 32° East\'s most recent key appointments also controls a portion of the Swiss funding available to the artists those appointments serve.',
+    detail:'The seven letterheads are not the outer boundary of the structure. Pro Helvetia is how the personal network reaches Swiss state money.' },
+  { id:'KBFUS', label:'King Baudouin Foundation US', type:'funder', x:.78, y:.62,
+    desc:'US tax-deductible donations to 32° East are channelled through KBFUS — the King Baudouin Foundation United States.',
+    quote:'King Baudouin was the last Belgian monarch of the Congo. His foundation is now the financial conduit for Ugandan contemporary art\'s capital campaign.',
+    detail:'Odur Ronald\'s Ekisaakaate — a work about Ugandan historical memory — was commissioned for the Phase 1 opening whose US donations flow through here. The work about historical memory was paid for by the foundation of the man whose uncle ran the Congo as a private estate.' },
+  { id:'WB', label:'World Bank / Structural Adjustment', type:'funder', x:.06, y:.42,
+    desc:'The structural adjustment programmes Uganda was required to adopt stripped the state of the fiscal capacity to fund its own cultural institutions. Makerere was told to cut public spending, introduce tuition fees, reduce its size.',
+    quote:'The void that was created is now filled by the very foundations whose parent states designed the stripping. The Ugandan government cannot adequately fund Nommo Gallery. It was told for decades that public spending on culture is not productive.',
+    detail:'This is not background history. The collapsed academic subfield, scholars without institutions beneath them, no discourse infrastructure — this is the intended outcome of a financial architecture designed in Washington.' },
+
+  // PRIZES
+  { id:'MMP', label:'Mukumbya Musoke Art Prize', type:'prize', x:.54, y:.74,
+    desc:'Administered biannually since 2018 by Mukumbya Musoke Advocates, founded by CASU member Julius M. Musoke. Founding chairperson-juror: Stephen Tio Kauma, CASU\'s founding chair. Long-serving jurors Margaret Nagawa and Paul Ndema (all four editions). Henry Mzili Mujunga (juror for 2024) also sits on the KART board.',
+    quote:'The MMA Prize, judged by people whose institutional affiliations loop back through the same network, validates the circulation by stamping it with the authority of independent assessment.',
+    detail:'CASU officially participated in the 2025 MMA Prize dinner. The prize is the closure mechanism of the circuit: it certifies the choices the network has already made as externally validated.' },
+
+  // DIPLOMATIC
+  { id:'GOETH', label:'Goethe-Zentrum Kampala', type:'diplomat', x:.68, y:.32,
+    desc:'Outpost of German cultural diplomacy. Funded by the German Foreign Office. Cultural coordinator moved from Goethe-Zentrum to Afriart. Co-founded KLA ART in 2012. Node through which German cultural diplomacy enters the field and distributes personnel, funding, and programming across every other node.',
+    quote:'When the German cultural coordinator moves from the Goethe-Zentrum to Afriart, she is not simply changing jobs. She is extending a state-funded network into a privately held commercial gallery.',
+    detail:'Karungi gains connections to Iwalewahaus at Bayreuth, to German collectors, to curators at Weltkulturen Museum and Haus der Kulturen der Welt. Germany gains presence inside Uganda\'s only internationally recognised gallery.' },
+  { id:'ALLFR', label:'Alliance Française Kampala', type:'diplomat', x:.58, y:.34,
+    desc:'French cultural diplomacy outpost. Co-founded KLA ART in 2012. Provides venues. Connected the Francophone curatorial network (Elise Atangana, Simon Njami, Dakar Biennale) to the Kampala Biennale.',
+    quote:'The curatorial positions have gone to a Franco-Cameroonian based in Paris and a Cameroonian based in Paris. The biennale was conceived as a statement of Ugandan cultural sovereignty — but the people invited to address that absence came from the same Francophone curatorial network that runs Dakar and Bamako.',
+    detail:'Simon Njami described the Biennale de Bamako as a transplanted event. He then curated two editions of the Kampala Biennale with a team of French and Dutch nationals and said nothing about the contradiction.' },
+];
+
+const EDGES = [
+  // Governance
+  { f:'DK',   t:'AFR',   type:'governance', label:'founded / directs' },
+  { f:'DK',   t:'KAB',   type:'governance', label:'founded / artistic director 2014' },
+  { f:'DK',   t:'KART',  type:'governance', label:'co-founded' },
+  { f:'DK',   t:'KLA',   type:'governance', label:'co-founder 2012' },
+  { f:'DK',   t:'CASU',  type:'governance', label:'founding member' },
+  { f:'KART', t:'KAB',   type:'governance', label:'produces' },
+  { f:'KART', t:'KLA',   type:'governance', label:'co-produces' },
+  { f:'LMS',  t:'32E',   type:'governance', label:'board chair' },
+  { f:'LMS',  t:'CASU',  type:'governance', label:'founding member' },
+  { f:'BB',   t:'32E',   type:'governance', label:'board member' },
+  { f:'BB',   t:'CASU',  type:'governance', label:'founding member' },
+  { f:'SK',   t:'CASU',  type:'governance', label:'founding member' },
+  { f:'EN',   t:'32E',   type:'governance', label:'board member' },
+  { f:'GK',   t:'MAK',   type:'governance', label:'directs' },
+  // Personnel / board overlap
+  { f:'AFR',  t:'KART',  type:'personnel',  label:'shared address & staff' },
+  { f:'AFR',  t:'KAB',   type:'personnel',  label:'staff cross-over' },
+  { f:'EN',   t:'AFR',   type:'personnel',  label:'represented by' },
+  { f:'TM',   t:'32E',   type:'personnel',  label:'interim director' },
+  { f:'DK2',  t:'32E',   type:'personnel',  label:'programmer' },
+  { f:'TB',   t:'32E',   type:'personnel',  label:'former director (→ SOAS)' },
+  { f:'TB',   t:'PCF',   type:'personnel',  label:'sat on Seed Awards committee' },
+  { f:'KB',   t:'PHJ',   type:'personnel',  label:'Programme Manager East Africa' },
+  { f:'DK2',  t:'KB',    type:'personnel',  label:'co-founded Salooni' },
+  { f:'TB',   t:'KB',    type:'personnel',  label:'sisters' },
+  // Funding
+  { f:'PCF',  t:'32E',   type:'funding',    label:'capital campaign & residencies' },
+  { f:'PCF',  t:'AFRO',  type:'funding',    label:'Seed Award → Letaru Dralega' },
+  { f:'PCF',  t:'OR',    type:'funding',    label:'commission for Phase 1 opening' },
+  { f:'BC',   t:'32E',   type:'funding',    label:'institutional funding' },
+  { f:'PHJ',  t:'32E',   type:'funding',    label:'Swiss state arts funding' },
+  { f:'KBFUS',t:'32E',   type:'funding',    label:'US donations conduit' },
+  { f:'GOETH',t:'AFRO',  type:'funding',    label:'supports open studios & residencies' },
+  { f:'GOETH',t:'NJAB',  type:'funding',    label:'co-hosted residency 2024' },
+  { f:'CASU', t:'32E',   type:'funding',    label:'UGX 40m to building project' },
+  { f:'WB',   t:'MAK',   type:'funding',    label:'SAP destroyed Makerere\'s base' },
+  { f:'WB',   t:'NOMMO', type:'funding',    label:'SAP destroyed state arts funding' },
+  // Founded / pipeline
+  { f:'GOETH',t:'KLA',   type:'founded',    label:'co-founder 2012' },
+  { f:'ALLFR',t:'KLA',   type:'founded',    label:'co-founder 2012' },
+  { f:'GOETH',t:'AFR',   type:'founded',    label:'German anthropologist pipeline' },
+  { f:'32E',  t:'AFRO',  type:'founded',    label:'Letaru Dralega 2017 residency' },
+  { f:'32E',  t:'NJAB',  type:'founded',    label:'Kazungu pipeline (KAB 2016 → Bayreuth → Njabala)' },
+  { f:'AFR',  t:'OR',    type:'founded',    label:'Silhouette Projects residency' },
+  { f:'32E',  t:'OR',    type:'founded',    label:'residency + Phase 1 commission' },
+  { f:'MMP',  t:'CASU',  type:'founded',    label:'administered by CASU member Musoke' },
+  { f:'MAK',  t:'KLA',   type:'founded',    label:'co-founder 2012' },
+  { f:'NOMMO',t:'KLA',   type:'founded',    label:'co-founder 2012 (nominal)' },
+];
+
+const TYPE_COLORS = {
+  institution:'#1e3dc8', person:'#0e9e6a', funder:'#c06a10',
+  prize:'#a0185c', diplomat:'#6a30b0', dark:'#555'
+};
+const EDGE_STYLES = {
+  governance:{ color:'rgba(30,61,200,0.65)', dash:[],    w:2 },
+  funding:   { color:'rgba(192,106,16,0.65)', dash:[7,4], w:1.8 },
+  personnel: { color:'rgba(14,158,106,0.55)', dash:[3,3], w:1.5 },
+  founded:   { color:'rgba(160,24,92,0.55)',  dash:[],    w:1.5 },
+};
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let activeFilter = 'all';
+let selectedNode = null;
+let pan = {x:0,y:0}, scale = 1;
+let currentView = 'network';
+
+// Physics state — nodes get px/py (pixel world coords) and vx/vy (velocity)
+let physicsReady = false;
+let simRunning = false;
+let simFrame = null;
+
+// Drag state
+let dragMode = null;   // 'pan' | 'node'
+let dragNode = null;
+let dragStart = {x:0,y:0};
+let panStart  = {x:0,y:0};
+
+const canvas = document.getElementById('map-canvas');
+const ctx = canvas.getContext('2d');
+
+// ═══════════════════════════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════════════════════════
+function toggleTheme(){
+  const dark = document.body.dataset.theme === 'dark';
+  document.body.dataset.theme = dark ? 'light' : 'dark';
+  document.getElementById('btn-theme').textContent = dark ? '☾ Dark' : '☀ Light';
+  updateLogoForTheme();
+  if(currentView === 'network') draw();
+  else if(currentView === 'matrix') buildMatrix();
+  else buildFlow();
+}
+function updateLogoForTheme(){
+  // always blue-bg logo on blue header
+  document.getElementById('hd-logo').src = logoBlue.src;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LOGOS
+// ═══════════════════════════════════════════════════════════════
+const logoLight = new Image(), logoDark = new Image(), logoBlue = new Image();
+logoLight.src = 'data:image/png;base64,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';
+logoDark.src  = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAAJUCAYAAADTmLgpAAAACXBIWXMAAAsSAAALEgHS3X78AAAPFklEQVR4nO3d3W0bZxqAUWqxDTgl2CU4BeyFU0JSglOCc5m9c0pwSnBKcEpwSnCwFTglcPEKYCArkjXkMxIp6hxgLizxZzif4Xn8zQ8vNpvNdgMAwKH++y+bDgCgEVQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaDiyfjw4cNmu92uurx+/dpfoBNkrIGHJqgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiP5tA8KXfvzxx82vv/5qqzwBxhpYixkqAIBIUMEDef78+ebNmzebt2/f3no37rnD9zzm+++/33ul3r17t/cdv1++fPmP9dn9/pDX273mfIbPnz9/8bj58/x8fn+bV69eXT7m06dPez/3lNznWK89zreZdbvrM3z8+PHvxwGbzdZieQrLhw8ftku8fv161e0xr/fx48dF733dmzdvts+ePVv0Pu/evdvr8719+/arv9/39Z4/f759//79oufMe19d95cvXy4en+vPvWk557Fee5x3y6tXry7XoVgyNhbLmS4/CyrLk1keeic7kXDozvWQddpnR3vbTnZ7YFDNzvjz58+LP8+Y+NrtyPd11477nMd67XHed5vd5dOnT5dx7d9WyxNbfnbID+7BHLqawyFrHaKawzyzrGF3SG4tc3hrDl89e/Zsr1ecQ13zmea5+5r1n218Ck51rNce56Xm78P79+8f/H3h2AQVXHPouUM7syM7JBLuMu8357Os8TprKjvtsi5rfI5zHuu1x3kfx4o5OCZBBSuaWZr7/N/5oSesn6PZDvvOiq3JWH+doOKpEVSwopkVmEMe92mNWapzccyr/s55rP/888/NTz/9dLlcXFx8sXzzzTeXP7/LBKf45ykRVLCipf8r/+uvvy5vKrnbUb148WLz22+/LXru7MRPbUc16z472vks33777eUOeanZFj/88MPf2+KXX35Z/Nz7DpqvObexnvWcUJpxnHWccbhpLOZx8/MlUXXM8YFjcCWC5Uksa13FdNtVUvtcrTZXhd20zZeu4+4KuavL0qu/rr7GrPNtY7/09eaqruvPnW2z1E1XtS29Ym4u8y/b8dB1POZYrz3Ody1zxd5s592yz/vPY/37ankiy8++egZWsvTw0++//775448/bvzdfA3KkqvX6hVuS2cYlrhptmU+Y33+Kd/E87GM9SHjvJsVW+OQphkqnhJBBStZuvO4bQd71++uKidj7w7trGWfw3u3rc+Sn52SxzDW+47zvM+cs3XMqwPhMXMOFTywr8XCPnFy6P/+fRnwwznmWO8zzvP6cy8tMQWHM0MF18wJxMeKjn1mIw6dxTn12Z+HdM5jvc9z5vYPDs9BI6jggX1tR7rPTk1Qnb5jjvXS58ys1JJzwiY8d7Nqc27WnNt1Hzc1hcdKUMFKlh7C+dpJxktPQF56/g3345zGesl6zK0wrq/HMW+qCqfIOVSwkqVXts1swG07saXnsOxzFR3rO6exvmt2auLxpqg75asw4RgEFaxkdjpLD7PMOStXd6i774RbehhIUB3XOY31Xetx00zU/MwJ7PAlQQUrWnqX79khXf1i3rnCaukhoJkxEFTHdy5jfVcYXv/Owt25Uw75wZcEFazo6om792WuTOP4zmWsl3yGudHnLggnphzug38SVLCi3fe23ZeZFTE7dRrOZaz9fYJ1CCpY2eyg5st+1zYzImve4ZzuHMb60Ptw7fMl1vAUCCq4B/P9dN99991qh4RmJsShvtP02Md61nvfeJvHm9mCLwkquCezw3nx4sXlzufQm2nOLMC8hq+LOW2PfaznvZfOOE3smZ2Cf3JjT7hnu53VXB01J/POZeq3XXI+O+ZZZqcsoh6fxzzWE4Mz2zbrPl+SfNXcJmJ+N+vpTvtws4vNZrO1bQAADvZfh/wAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARBebzeY/NiIAwMH+d7Hdbm0+AIBDbTab/wMGlp+Ws/85OAAAAABJRU5ErkJggg==';
+logoBlue.src  = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlQAAAJUCAYAAADTmLgpAAAACXBIWXMAAAsSAAALEgHS3X78AAAP6ElEQVR4nO3dPYhl1QHA8WvQwhA/sFBiBA1EJY1CDNoEtTFV1i6BCJYxTYSAlhYWltlKm6yloJB0WatNs4pNggZMkWCSQiEfWETWGEgRwXBm83R3mNm58/53Zmfe/H4wjTNv3sdZvP8599xzr7n1kXPnp2l6ZAIAYB1vfMnHBgDQCCoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCASFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAEAkqAIBIUAEARIIKACASVAAAkaACAIgEFQBAJKgAACJBBQAQCSoAgEhQAQBEggoAIBJUAACRoAIAiAQVAEAkqAAAIkEFABAJKgCA6FofICfFL08/MD38wC2LvttnT/9xeuXsX/0bOmKMNXDYzFABAESCCgAgElQAAJGgAgCIBBUAQCSoAAAiQQUAENmHCrax39DJYayBpZihAgCIzFDBIbnz9uunxx+9bbrpK9dNTz9x145P+uY7H01vvvPP6YO//2f61fkP9/XCfvbMN6cnT92x589dOitz/z03Tqceve2y13Pp99f5navf+/C3b5l+8sO7pptvuO7z/37hk/9OL732/vTm2x9N7/7pXzv+rrHD+f333jg9+b07tj6z/Tz2qDiOY72T1c9e6X2MsTj7/9f/4qvvH5ERgMMnqOCAjQPfk6e+tnVA28uIidUtU16epumFM3+eXjn7t62YWNpzT92960FyXSMkxu8dMbGTEVfj+9NTFw++4/2tjM/nuR/fvestY6702KPiuI/1Kma3PueZxntdvd/xuKM6NnDQnPKDAzIOMufOPLQ1mzDnALuTcYB67+yjs2Yj9vt7l46pcTA+9/OHdo2p7cbzv/z8fV889sxDs++/Nx67n4P+QduUsX76ia/nz3U8129f/c5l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';
+
+// ═══════════════════════════════════════════════════════════════
+// VIEW SWITCHING
+// ═══════════════════════════════════════════════════════════════
+function setView(v){
+  currentView = v;
+  document.getElementById('canvas-wrap').style.display = v === 'network' ? '' : 'none';
+  document.getElementById('matrix-view').classList.toggle('visible', v === 'matrix');
+  document.getElementById('flow-view').classList.toggle('visible', v === 'flow');
+  ['network','matrix','flow'].forEach(k => {
+    document.getElementById('btn-'+k).classList.toggle('active-view', k === v);
+  });
+  if(v === 'matrix') buildMatrix();
+  else if(v === 'flow') buildFlow();
+  else if(v === 'network'){ if(physicsReady) startSim(); }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NETWORK CANVAS
+// ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// CANVAS HELPERS
+// ═══════════════════════════════════════════════════════════════
+function W(){ return canvas.clientWidth }
+function H(){ return canvas.clientHeight }
+
+// World-to-screen: node world coords are in pixels
+function toScreen(wx,wy){ return {x: wx*scale+pan.x, y: wy*scale+pan.y} }
+// Screen-to-world
+function toWorld(sx,sy){ return {x:(sx-pan.x)/scale, y:(sy-pan.y)/scale} }
+function nodeR(){ return Math.max(13,Math.min(22,W()*0.025)) }
+
+function isVisible(n){ return activeFilter==='all' || n.type===activeFilter }
+
+function resize(){
+  const wrap = canvas.parentElement;
+  const dpr = window.devicePixelRatio||1;
+  canvas.width = wrap.clientWidth * dpr;
+  canvas.height = wrap.clientHeight * dpr;
+  canvas.style.width = wrap.clientWidth+'px';
+  canvas.style.height = wrap.clientHeight+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!physicsReady) initPhysics();
+  draw();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PHYSICS — force-directed layout
+// ═══════════════════════════════════════════════════════════════
+function initPhysics(){
+  const w = W(), h = H();
+  // Seed from the fractional x/y positions so initial layout is close to intended
+  NODES.forEach(n=>{
+    n.px = n.x * w;
+    n.py = n.y * h;
+    n.vx = 0;
+    n.vy = 0;
+    n.pinned = false; // true while being dragged
+  });
+  pan = {x:0, y:0};
+  scale = 1;
+  physicsReady = true;
+  startSim();
+}
+
+function resetLayout(){
+  // Re-seed positions, reset pan/zoom, restart sim
+  stopSim();
+  simRunning = false;
+  const w = W(), h = H();
+  NODES.forEach(n=>{
+    n.px = n.x * w;
+    n.py = n.y * h;
+    n.vx = 0;
+    n.vy = 0;
+    n.pinned = false;
+  });
+  pan = {x:0, y:0};
+  scale = 1;
+  physicsReady = true;
+  simRunning = true;
+  simStep();
+}
+
+function startSim(){
+  if(simRunning) return;
+  simRunning = true;
+  simStep();
+}
+
+function stopSim(){
+  simRunning = false;
+  if(simFrame){ cancelAnimationFrame(simFrame); simFrame=null; }
+}
+
+function simStep(){
+  if(!simRunning){ simFrame=null; return; }
+
+  const REPULSION   = 4500;  // node-node charge
+  const SPRING_LEN  = 120;   // natural edge length
+  const SPRING_K    = 0.04;  // spring stiffness
+  const DAMP        = 0.82;  // velocity damping (lower = quicker settle)
+  const GRAVITY     = 0.003; // weak pull toward canvas centre
+  const MAX_V       = 12;    // velocity cap
+
+  const cx = W()/2, cy = H()/2;
+  const visible = NODES.filter(n=>isVisible(n));
+
+  // Reset forces
+  visible.forEach(n=>{ n.fx=0; n.fy=0; });
+
+  // Repulsion between every pair
+  for(let i=0;i<visible.length;i++){
+    for(let j=i+1;j<visible.length;j++){
+      const a=visible[i], b=visible[j];
+      let dx=b.px-a.px, dy=b.py-a.py;
+      const dist2=dx*dx+dy*dy;
+      if(dist2<1) continue;
+      const dist=Math.sqrt(dist2);
+      const f=REPULSION/dist2;
+      const fx=f*dx/dist, fy=f*dy/dist;
+      a.fx-=fx; a.fy-=fy;
+      b.fx+=fx; b.fy+=fy;
+    }
+  }
+
+  // Spring attraction along edges
+  EDGES.forEach(e=>{
+    const a=NODES.find(n=>n.id===e.f), b=NODES.find(n=>n.id===e.t);
+    if(!a||!b||!isVisible(a)||!isVisible(b)) return;
+    const dx=b.px-a.px, dy=b.py-a.py;
+    const dist=Math.sqrt(dx*dx+dy*dy)||1;
+    const f=SPRING_K*(dist-SPRING_LEN);
+    const fx=f*dx/dist, fy=f*dy/dist;
+    a.fx+=fx; a.fy+=fy;
+    b.fx-=fx; b.fy-=fy;
+  });
+
+  // Integrate
+  let totalKE=0;
+  visible.forEach(n=>{
+    if(n.pinned) return;
+    // Weak gravity toward centre
+    n.fx += GRAVITY*(cx-n.px);
+    n.fy += GRAVITY*(cy-n.py);
+    n.vx=(n.vx+n.fx)*DAMP;
+    n.vy=(n.vy+n.fy)*DAMP;
+    // Clamp velocity
+    const v=Math.sqrt(n.vx*n.vx+n.vy*n.vy);
+    if(v>MAX_V){ n.vx=n.vx/v*MAX_V; n.vy=n.vy/v*MAX_V; }
+    n.px+=n.vx;
+    n.py+=n.vy;
+    totalKE+=v;
+  });
+
+  draw();
+
+  // Keep running — but throttle once settled
+  if(totalKE < 0.5 && !NODES.some(n=>n.pinned)){
+    // Nearly still: keep a slow heartbeat so dragging re-activates
+    simFrame = setTimeout(()=>{ simFrame=requestAnimationFrame(simStep); }, 200);
+  } else {
+    simFrame = requestAnimationFrame(simStep);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DRAW
+// ═══════════════════════════════════════════════════════════════
+function draw(){
+  if(!physicsReady) return;
+  const w=W(), h=H();
+  ctx.clearRect(0,0,w,h);
+  const r=nodeR()*scale;
+  const fSize = Math.max(9,Math.min(11,w*0.013))*scale;
+  const dark = document.body.dataset.theme === 'dark';
+
+  const connectedIds = selectedNode
+    ? new Set([selectedNode.id, ...EDGES.filter(e=>e.f===selectedNode.id||e.t===selectedNode.id).flatMap(e=>[e.f,e.t])])
+    : null;
+
+  // Edges
+  EDGES.forEach(e=>{
+    const fn=NODES.find(n=>n.id===e.f), tn=NODES.find(n=>n.id===e.t);
+    if(!fn||!tn||!isVisible(fn)||!isVisible(tn)) return;
+    const fp=toScreen(fn.px,fn.py), tp=toScreen(tn.px,tn.py);
+    const st=EDGE_STYLES[e.type];
+    let alpha = 1;
+    if(connectedIds && !connectedIds.has(e.f) && !connectedIds.has(e.t)) alpha = 0.08;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.setLineDash(st.dash);
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.w*scale;
+    ctx.moveTo(fp.x,fp.y); ctx.lineTo(tp.x,tp.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const mx=(fp.x+tp.x)/2, my=(fp.y+tp.y)/2;
+    const ang=Math.atan2(tp.y-fp.y,tp.x-fp.x);
+    const al=7*scale;
+    ctx.beginPath();
+    ctx.moveTo(mx+Math.cos(ang)*al, my+Math.sin(ang)*al);
+    ctx.lineTo(mx+Math.cos(ang+2.4)*al*0.6, my+Math.sin(ang+2.4)*al*0.6);
+    ctx.lineTo(mx+Math.cos(ang-2.4)*al*0.6, my+Math.sin(ang-2.4)*al*0.6);
+    ctx.closePath(); ctx.fillStyle=st.color; ctx.fill();
+    ctx.restore();
+  });
+
+  // Nodes
+  NODES.forEach(n=>{
+    if(!isVisible(n)) return;
+    const sp=toScreen(n.px,n.py);
+    const isSel = selectedNode && selectedNode.id===n.id;
+    const isDimmed = connectedIds && !connectedIds.has(n.id);
+    const c=TYPE_COLORS[n.type];
+
+    ctx.save();
+    ctx.globalAlpha = isDimmed ? 0.15 : 1;
+    if(isSel){
+      ctx.beginPath(); ctx.arc(sp.x,sp.y,r+8,0,Math.PI*2);
+      ctx.fillStyle=c+'28'; ctx.fill();
+    }
+    ctx.shadowColor='rgba(0,0,0,0.18)'; ctx.shadowBlur=8*scale;
+    ctx.beginPath(); ctx.arc(sp.x,sp.y,r,0,Math.PI*2);
+    ctx.fillStyle = dark ? (isSel?c:c+'cc') : (isSel?c:c+'ee');
+    ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(255,255,255,'+(dark?'0.2':'0.7')+')';
+    ctx.lineWidth=1.8*scale; ctx.stroke();
+    ctx.fillStyle='#fff';
+    ctx.font=`bold ${Math.round(r*0.7)}px -apple-system,sans-serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(n.label[0],sp.x,sp.y);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = isDimmed ? 0.2 : 1;
+    const ly=sp.y+r+fSize*1.1;
+    const words=n.label.split(' ');
+    const maxW=r*5.5;
+    ctx.font=(isSel?'bold ':'')+`${Math.round(fSize)}px -apple-system,sans-serif`;
+    ctx.fillStyle=dark?'#c8d4f8':'#1a2870';
+    ctx.textAlign='center'; ctx.textBaseline='top';
+    let line='', lines=[];
+    words.forEach(wrd=>{
+      const t=line?line+' '+wrd:wrd;
+      if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=wrd;}else line=t;
+    });
+    if(line) lines.push(line);
+    lines.forEach((l,i)=>ctx.fillText(l,sp.x,ly+i*fSize*1.25));
+    ctx.restore();
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HIT TEST
+// ═══════════════════════════════════════════════════════════════
+function hitNode(sx,sy){
+  const r=nodeR()*scale;
+  for(const n of [...NODES].reverse()){
+    if(!isVisible(n)) continue;
+    const sp=toScreen(n.px,n.py);
+    const dx=sx-sp.x, dy=sy-sp.y;
+    if(Math.sqrt(dx*dx+dy*dy)<=r+6) return n;
+  }
+  return null;
+}
+
+function selectNode(n){
+  selectedNode = n;
+  renderDetail(n);
+  draw();
+}
+
+function renderDetail(n){
+  const desktopPanel = document.getElementById('detail-panel');
+  const mobPanel = document.getElementById('mob-detail');
+  if(!n){
+    const empty='<div class="detail-empty">Select a node to read its full structural role in the field.</div>';
+    desktopPanel.innerHTML=empty; mobPanel.innerHTML=empty; return;
+  }
+  const c=TYPE_COLORS[n.type];
+  const connections=EDGES.filter(e=>e.f===n.id||e.t===n.id);
+  const linkItems=connections.map(e=>{
+    const othId=e.f===n.id?e.t:e.f;
+    const oth=NODES.find(x=>x.id===othId);
+    const st=EDGE_STYLES[e.type];
+    return `<div class="det-link-item" style="border-left-color:${st.color}">
+      <strong>${oth?oth.label:othId}</strong> — ${e.label} <em style="color:${st.color}">(${e.type})</em>
+    </div>`;
+  }).join('');
+  const html=`
+    <div class="det-name">${n.label}</div>
+    <div class="det-type" style="color:${c}">${n.type.charAt(0).toUpperCase()+n.type.slice(1)}</div>
+    <div class="det-desc">${n.desc}</div>
+    ${n.quote?`<div class="det-quote">${n.quote}</div>`:''}
+    ${n.detail?`<div class="det-desc" style="margin-top:8px">${n.detail}</div>`:''}
+    ${connections.length?`<div class="det-section-label" style="margin-top:10px">Connections (${connections.length})</div><div class="det-links">${linkItems}</div>`:''}
+  `;
+  desktopPanel.innerHTML=html;
+  mobPanel.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MOUSE — node drag OR canvas pan
+// ═══════════════════════════════════════════════════════════════
+canvas.addEventListener('mousedown',e=>{
+  const r=canvas.getBoundingClientRect();
+  const sx=e.clientX-r.left, sy=e.clientY-r.top;
+  const hit=hitNode(sx,sy);
+  dragStart={x:e.clientX,y:e.clientY};
+  if(hit){
+    dragMode='node';
+    dragNode=hit;
+    dragNode.pinned=true;
+    dragNode.vx=0; dragNode.vy=0;
+    startSim();
+    canvas.style.cursor='grabbing';
+  } else {
+    dragMode='pan';
+    panStart={x:pan.x,y:pan.y};
+    canvas.style.cursor='grabbing';
+  }
+});
+
+canvas.addEventListener('mousemove',e=>{
+  if(!dragMode) return;
+  if(dragMode==='pan'){
+    pan.x=panStart.x+(e.clientX-dragStart.x);
+    pan.y=panStart.y+(e.clientY-dragStart.y);
+    draw();
+  } else if(dragMode==='node' && dragNode){
+    const r=canvas.getBoundingClientRect();
+    const sx=e.clientX-r.left, sy=e.clientY-r.top;
+    const w=toWorld(sx,sy);
+    dragNode.px=w.x;
+    dragNode.py=w.y;
+    dragNode.vx=0; dragNode.vy=0;
+  }
+});
+
+canvas.addEventListener('mouseup',e=>{
+  const dx=Math.abs(e.clientX-dragStart.x), dy=Math.abs(e.clientY-dragStart.y);
+  if(dragMode==='node' && dragNode){
+    dragNode.pinned=false;
+    dragNode=null;
+  }
+  if(dragMode==='pan' && dx<4 && dy<4){
+    // treat as click
+    const r=canvas.getBoundingClientRect();
+    const n=hitNode(e.clientX-r.left,e.clientY-r.top);
+    selectNode(n||null);
+  }
+  dragMode=null;
+  canvas.style.cursor='grab';
+});
+
+canvas.addEventListener('mouseleave',()=>{
+  if(dragNode){ dragNode.pinned=false; dragNode=null; }
+  dragMode=null;
+  canvas.style.cursor='grab';
+});
+
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=canvas.getBoundingClientRect();
+  const mx=e.clientX-r.left, my=e.clientY-r.top;
+  const d=e.deltaY>0?0.88:1.14;
+  pan.x=mx-(mx-pan.x)*d; pan.y=my-(my-pan.y)*d;
+  scale=Math.max(0.25,Math.min(5,scale*d));
+  draw();
+},{passive:false});
+
+// ═══════════════════════════════════════════════════════════════
+// TOUCH — node drag OR canvas pan/pinch
+// ═══════════════════════════════════════════════════════════════
+let ltDist=null, tStart=null, tPanStart=null, tDragNode=null;
+
+canvas.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  if(e.touches.length===1){
+    const r=canvas.getBoundingClientRect();
+    const sx=e.touches[0].clientX-r.left, sy=e.touches[0].clientY-r.top;
+    const hit=hitNode(sx,sy);
+    tStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    tPanStart={x:pan.x,y:pan.y};
+    ltDist=null;
+    if(hit){
+      tDragNode=hit;
+      tDragNode.pinned=true;
+      tDragNode.vx=0; tDragNode.vy=0;
+      startSim();
+    } else {
+      tDragNode=null;
+    }
+  } else if(e.touches.length===2){
+    if(tDragNode){ tDragNode.pinned=false; tDragNode=null; }
+    const dx=e.touches[0].clientX-e.touches[1].clientX, dy=e.touches[0].clientY-e.touches[1].clientY;
+    ltDist=Math.sqrt(dx*dx+dy*dy);
+    tPanStart={x:pan.x,y:pan.y};
+  }
+},{passive:false});
+
+canvas.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  if(e.touches.length===1 && tStart){
+    if(tDragNode){
+      const r=canvas.getBoundingClientRect();
+      const sx=e.touches[0].clientX-r.left, sy=e.touches[0].clientY-r.top;
+      const w=toWorld(sx,sy);
+      tDragNode.px=w.x; tDragNode.py=w.y;
+      tDragNode.vx=0; tDragNode.vy=0;
+    } else {
+      pan.x=tPanStart.x+(e.touches[0].clientX-tStart.x);
+      pan.y=tPanStart.y+(e.touches[0].clientY-tStart.y);
+      draw();
+    }
+  } else if(e.touches.length===2 && ltDist!==null){
+    const dx=e.touches[0].clientX-e.touches[1].clientX, dy=e.touches[0].clientY-e.touches[1].clientY;
+    const dist=Math.sqrt(dx*dx+dy*dy), d=dist/ltDist;
+    const mx=(e.touches[0].clientX+e.touches[1].clientX)/2, my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    const r=canvas.getBoundingClientRect();
+    const cx=mx-r.left, cy=my-r.top;
+    pan.x=cx-(cx-pan.x)*d; pan.y=cy-(cy-pan.y)*d;
+    scale=Math.max(0.25,Math.min(5,scale*d)); ltDist=dist; draw();
+  }
+},{passive:false});
+
+canvas.addEventListener('touchend',e=>{
+  const wasDraggingNode = !!tDragNode;
+  if(tDragNode){ tDragNode.pinned=false; tDragNode=null; }
+  if(e.changedTouches.length===1 && tStart && !wasDraggingNode){
+    const dx=Math.abs(e.changedTouches[0].clientX-tStart.x), dy=Math.abs(e.changedTouches[0].clientY-tStart.y);
+    if(dx<8&&dy<8){
+      const r=canvas.getBoundingClientRect();
+      const n=hitNode(e.changedTouches[0].clientX-r.left,e.changedTouches[0].clientY-r.top);
+      selectNode(n||null);
+      if(n) document.getElementById('mob-detail').classList.add('visible');
+    }
+  }
+  ltDist=null; tStart=null;
+},{passive:false});
+
+// ═══════════════════════════════════════════════════════════════
+// MATRIX VIEW
+// ═══════════════════════════════════════════════════════════════
+const MATRIX_ACTORS = [
+  'DK','LMS','BB','SK','TB','KB','DK2','TM','EN','OR',
+  'AFR','32E','KAB','KART','KLA','AFRO','NJAB','CASU','MMP',
+  'GOETH','PCF','BC','PHJ','KBFUS'
+];
+
+function buildMatrix(){
+  const wrap = document.getElementById('matrix-table-wrap');
+  const actors = MATRIX_ACTORS.map(id=>NODES.find(n=>n.id===id)).filter(Boolean);
+
+  // Build adjacency with all edge types
+  const adj={};
+  actors.forEach(a=>{ adj[a.id]={}; actors.forEach(b=>adj[a.id][b.id]=[]); });
+  EDGES.forEach(e=>{
+    if(adj[e.f]&&adj[e.f][e.t]!==undefined) adj[e.f][e.t].push(e.type);
+    if(adj[e.t]&&adj[e.t][e.f]!==undefined) adj[e.t][e.f].push(e.type);
+  });
+
+  const darkBg = document.body.dataset.theme==='dark';
+  const edgeColors={'governance':'#1e3dc8','funding':'#c06a10','personnel':'#0e9e6a','founded':'#a0185c'};
+
+  let html='<div style="overflow-x:auto"><table class="matrix"><thead><tr><th class="row-header">Actor</th>';
+  actors.forEach(a=>{
+    html+=`<th title="${a.label}" style="font-size:9px;max-width:32px;overflow:hidden;writing-mode:vertical-rl;transform:rotate(180deg);height:80px;color:${TYPE_COLORS[a.type]}">${a.label.split(' ').slice(0,2).join(' ')}</th>`;
+  });
+  html+='</tr></thead><tbody>';
+  actors.forEach(a=>{
+    html+=`<tr><th class="row-header" style="color:${TYPE_COLORS[a.type]}">${a.label}</th>`;
+    actors.forEach(b=>{
+      if(a.id===b.id){ html+='<td style="background:'+( darkBg?'#1a2a5a':'#e0e8ff' )+'"></td>'; return; }
+      const types=adj[a.id][b.id];
+      if(!types||!types.length){ html+='<td></td>'; return; }
+      // Multi-color cell
+      const w=100/types.length;
+      const grad=types.map((t,i)=>`${edgeColors[t]||'#888'} ${i*w}% ${(i+1)*w}%`).join(', ');
+      const bg=types.length===1 ? (edgeColors[types[0]]||'#888') : `linear-gradient(90deg,${grad})`;
+      const title=types.join(' + ')+': '+EDGES.filter(e=>(e.f===a.id&&e.t===b.id)||(e.f===b.id&&e.t===a.id)).map(e=>e.label).join('; ');
+      html+=`<td class="cell-hit" title="${title}" style="background:${bg};opacity:0.85" onclick="matrixClick('${a.id}','${b.id}')"></td>`;
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table></div>';
+  wrap.innerHTML=html;
+
+  const legWrap=document.getElementById('matrix-legend');
+  legWrap.innerHTML=Object.entries(edgeColors).map(([t,c])=>
+    `<div class="matrix-leg-item"><div class="matrix-leg-dot" style="background:${c}"></div>${t}</div>`
+  ).join('');
+}
+
+function matrixClick(aid,bid){
+  const a=NODES.find(n=>n.id===aid), b=NODES.find(n=>n.id===bid);
+  if(!a) return;
+  selectNode(a);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// POWER FLOW VIEW
+// ═══════════════════════════════════════════════════════════════
+const FLOW_COLS = [
+  { label:'Foreign states', ids:['WB','BC','PHJ','GOETH','ALLFR'] },
+  { label:'Foundations / Conduits', ids:['PCF','KBFUS','KB'] },
+  { label:'Core institutions', ids:['AFR','32E','KART','CASU'] },
+  { label:'Events / Prizes / Satellites', ids:['KAB','KLA','AFRO','NJAB','MMP'] },
+  { label:'Artists / People', ids:['OR','EN','DK','LMS','BB','SK','TB','TM','DK2','GK','AK'] },
+  { label:'Dark matter', ids:['IRAA','UG','XENSON','VODO','AMAS','NOMMO','MAK'] },
+];
+
+function buildFlow(){
+  const wrap=document.getElementById('flow-cols');
+  wrap.innerHTML='';
+  FLOW_COLS.forEach(col=>{
+    const div=document.createElement('div');
+    div.className='flow-col';
+    div.innerHTML=`<div class="flow-col-label">${col.label}</div>`;
+    col.ids.forEach(id=>{
+      const n=NODES.find(x=>x.id===id);
+      if(!n) return;
+      const card=document.createElement('div');
+      card.className='flow-node';
+      card.innerHTML=`<div class="flow-node-name">${n.label}</div><div class="flow-node-type" style="color:${TYPE_COLORS[n.type]}">${n.type}</div>`;
+      card.onclick=()=>{ selectNode(n); document.querySelectorAll('.flow-node').forEach(c=>c.classList.remove('selected')); card.classList.add('selected'); };
+      div.appendChild(card);
+    });
+    wrap.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════════════════════════════
+function attachPills(container){
+  container.querySelectorAll('.pill').forEach(p=>{
+    p.addEventListener('click',()=>{
+      activeFilter=p.dataset.f;
+      document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll(`.pill[data-f="${activeFilter}"]`).forEach(x=>x.classList.add('active'));
+      selectedNode=null;
+      renderDetail(null);
+      if(currentView==='network'){ startSim(); }
+    });
+  });
+}
+attachPills(document.getElementById('desktop-pills'));
+attachPills(document.getElementById('mob-pills'));
+
+document.getElementById('mob-info-btn').addEventListener('click',()=>{
+  document.getElementById('mob-detail').classList.toggle('visible');
+});
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+function setHdrHeight(){
+  const h = document.querySelector('header').offsetHeight;
+  document.documentElement.style.setProperty('--hdr-h', h+'px');
+}
+
+window.addEventListener('resize',()=>{
+  setHdrHeight();
+  if(currentView==='network') resize();
+});
+logoBlue.onload=()=>{ document.getElementById('hd-logo').src=logoBlue.src; };
+setHdrHeight();
+resize();
+</script>
+</body>
+</html>
